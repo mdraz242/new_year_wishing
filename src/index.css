@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blush: #F8C8DC;
+  --color-rose: #EFA3B8;
+  --color-lavender: #DCD0FF;
+  --color-cream: #FFF8F0;
+  --color-deep-rose: #B83260;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: "Dancing Script", cursive;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    background-color: #FFF8F0;
+    color: #4A2334;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Glassmorphism surface */
+.glass-card {
+  background: rgba(255, 248, 240, 0.68);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 20px 50px -12px rgba(184, 50, 96, 0.18),
+    0 8px 24px -8px rgba(220, 208, 255, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.glass-card-dreamy {
+  background: rgba(255, 248, 240, 0.76);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 24px 60px -12px rgba(184, 50, 96, 0.24),
+    0 0 40px rgba(248, 200, 220, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+/* Gentle floral sway animations */
+@keyframes flower-sway {
+  0%, 100% {
+    transform: rotate(-2.2deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(2.4deg) translateY(-3px);
+  }
+}
+
+@keyframes flower-sway-alt {
+  0%, 100% {
+    transform: rotate(2deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-2.5deg) translateY(-2px);
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+.animate-flower-sway {
+  transform-origin: bottom center;
+  animation: flower-sway 5.2s ease-in-out infinite;
+}
+
+.animate-flower-sway-alt {
+  transform-origin: bottom center;
+  animation: flower-sway-alt 6.1s ease-in-out infinite;
+}
+
+.animate-gentle-float {
+  animation: gentle-float 4.4s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3.6s ease-in-out infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-flower-sway,
+  .animate-flower-sway-alt,
+  .animate-gentle-float,
+  .animate-glow-pulse {
+    animation: none;
+  }
+}
